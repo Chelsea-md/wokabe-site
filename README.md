@@ -75,3 +75,9 @@ CNAME  www    <GitHub username>.github.io
 ```
 
 This helps ad platforms receive page referrer information for HTTPS-to-HTTPS requests. Keep personal data, user IDs, access tokens, and private campaign tokens out of public URLs before adding more ad scripts. If sensitive URL parameters become necessary later, revisit this policy and consider a stricter option such as `strict-origin-when-cross-origin`.
+
+## bc-social
+
+- `bc-social/index.html`: SNS posting timeline. The content is AES-GCM encrypted in the page and opens only with the team password (the password is not stored in this repo).
+- `bc-social/<code>/`: public preview pages for posts marked for external sharing. Codes are random; pages carry `noindex`.
+- Both are generated from the timeline artifact; edit there, not here.
