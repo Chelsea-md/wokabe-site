@@ -67,6 +67,9 @@ body{margin:0;background:#f2f3f5;font-family:-apple-system,BlinkMacSystemFont,"S
 .btn.ghost{background:#fff;color:#0f1419;border:1px solid #cfd9de}
 .note{margin:14px 2px 0;font-size:12px;color:#8b98a5;line-height:1.5}
 .zoom{cursor:zoom-in}
+.vwrap{position:relative}
+video.media{background:#000;max-height:80vh}
+.fs{position:absolute;top:10px;right:10px;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:16px}
 .lb.on{display:flex}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
@@ -117,6 +120,7 @@ document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.
 document.getElementById('txt').onclick=()=>{const u=URL.createObjectURL(new Blob([D.text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=D.file;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
 document.querySelectorAll('.zoom').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lb.classList.add('on');document.body.style.overflow='hidden';const full=new Image();full.onload=()=>{if(lb.classList.contains('on'))lbi.src=full.src};full.src=im.dataset.full}));
+document.querySelectorAll('.vwrap').forEach(w=>{const v=w.querySelector('video'),go=()=>{if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();v.play().catch(()=>{})};w.querySelector('.fs').addEventListener('click',go);v.addEventListener('dblclick',go)});
 const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
 lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 </script>
